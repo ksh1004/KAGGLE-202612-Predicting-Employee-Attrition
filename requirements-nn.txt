@@ -1,0 +1,8 @@
+# 05_realmlp.ipynb를 PC에서 실행할 때만 쓴다 (Python 3.11, NVIDIA GPU). Colab에서는 노트북이 알아서 설치한다.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.16.0+cu132
+pytabkit==1.8.0
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.1
+ipykernel==7.3.0
