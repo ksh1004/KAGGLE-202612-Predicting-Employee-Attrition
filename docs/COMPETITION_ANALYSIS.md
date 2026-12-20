@@ -6,7 +6,8 @@
 > 대회 페이지: https://www.kaggle.com/competitions/playground-series-s6e12
 >
 > **자료 출처 주의**: 대회 페이지는 JavaScript로 렌더링되어 자동으로 읽을 수 없었습니다. 그래서 이 문서는 공개 GitHub 솔루션 README 6개와 검색 결과를 바탕으로 정리했습니다.
-> ⚠️ 표시는 Playground 시리즈의 통상적인 값이거나 한 곳에서만 확인된 정보입니다. 참가 전에 대회의 **Overview / Data / Rules 탭에서 직접 확인**하세요.
+> ⚠️ 표시는 한 곳에서만 확인된 정보입니다.
+> **2026-12-18 갱신**: 2장 일정과 3장 규칙은 대회의 Overview·Rules·Leaderboard 페이지 본문을 직접 읽고 고쳤습니다. 팀 병합 마감일은 처음에 12월 24일로 잘못 적었습니다.
 
 ---
 
@@ -30,19 +31,21 @@
 | 날짜 | 이벤트 |
 |---|---|
 | 2026-12-01 | 대회 시작 |
-| 2026-12-24 ⚠️ | 참가 등록 및 팀 병합 마감 (통상 최종 마감 1주 전) |
-| 2026-12-31 23:59 UTC ⚠️ | 최종 제출 마감 = **한국시간 2027-01-01 08:59** |
+| 2026-12-31 23:59 UTC | 참가 등록, 팀 병합, 최종 제출 마감이 모두 같음 = **한국시간 2027-01-01 08:59** |
 
 ---
 
-## 3. 규칙 (⚠️ Playground 시리즈 통상값, Rules 탭에서 확인 필요)
+## 3. 규칙 (2026-12-18 Rules 페이지에서 확인)
 
 - 하루 제출 횟수: 5회
-- 팀 인원: 최대 3명
-- 최종 평가용 제출: 2개 선택 (선택하지 않으면 Public 점수가 가장 높은 2개가 자동 선택됨)
+- 팀 인원: 최대 3명. 병합하려면 합친 팀의 누적 제출 횟수가 허용치(하루 5회 × 진행 일수) 이하여야 함
+- 최종 평가용 제출: 2개 선택 (선택하지 않으면 Kaggle이 자동 선택함)
 - 상금: 금전 상금 없음. 상위 입상자에게 Kaggle 굿즈
-- 외부 데이터: 원본 데이터셋 사용이 관례적으로 허용됨
-- Public / Private 리더보드: test 일부(통상 약 20%)로 Public 점수를 산정하고, 나머지로 최종 순위를 정함 → **Public 점수보다 CV를 믿을 것**
+- 외부 데이터와 모델: 누구나 무료로 쓸 수 있는 공개 자료면 허용됨
+- **코드 공유: 팀 밖의 사람에게 비공개로 공유하면 안 됨.** 포럼에서 모든 참가자에게 공개하는 것은 허용됨
+- test 데이터를 사람이 직접 라벨링하거나 예측한 정보는 쓸 수 없음
+- 대회 데이터: CC BY 4.0이지만, 참가하지 않은 사람에게 재배포하지 않아야 함
+- Public / Private 리더보드: test의 약 20%로 Public 점수를 산정하고, 나머지 80%로 최종 순위를 정함 → **Public 점수보다 CV를 믿을 것**
 
 ---
 
@@ -86,7 +89,7 @@
 
 ### 4.4 원본 데이터셋 ⚠️
 
-- 한 솔루션은 원본을 **"Employee Attrition & HR Analytics 2026"** (공개 데이터셋)으로 지목했지만, 공식 페이지에서는 확인하지 못했습니다.
+- 원본은 **"Employee Attrition & HR Analytics 2026"** (공개 데이터셋, 5,000행)으로 알려져 있습니다. 대회 토론의 여러 참가자가 이 데이터를 원본으로 다루지만, 공식 페이지에는 언급이 없습니다.
 - 다른 솔루션은 원본과 train/test를 구분하는 adversarial AUC가 0.779라고 보고했습니다. 즉 분포 차이가 큽니다. 원본의 라벨 비율을 피처로 써 봤지만 효과가 없었다고 합니다.
 
 ---
@@ -213,9 +216,9 @@ pd.DataFrame({"id": test["id"], "attrition": pred}).to_csv("submission.csv", ind
 |---|---|
 | 12/17 ~ 12/18 | 준비, EDA, CV 고정, 베이스라인 제출 |
 | 12/19 ~ 12/22 | 피처 엔지니어링, target encoding |
-| 12/23 ~ 12/24 | 팀을 꾸릴 경우 **병합 마감 전** 결정 ⚠️. 모델 다양화 |
+| 12/23 ~ 12/24 | 모델 다양화. 팀 병합은 12/31까지 가능 |
 | 12/25 ~ 12/29 | 모델 추가, seed averaging, 앙상블 최적화 |
-| 12/30 ~ 12/31 | 최종 2개 선택 (**한국시간 1/1 08:59 마감** ⚠️) |
+| 12/30 ~ 12/31 | 최종 2개 선택 (**한국시간 1/1 08:59 마감**) |
 
 ---
 
@@ -233,7 +236,7 @@ pd.DataFrame({"id": test["id"], "attrition": pred}).to_csv("submission.csv", ind
 
 ## 출처
 
-- 대회 페이지: https://www.kaggle.com/competitions/playground-series-s6e12 (JS 렌더링으로 본문 확인 불가)
+- 대회 페이지: https://www.kaggle.com/competitions/playground-series-s6e12 (처음에는 본문을 읽지 못했고, 12-18에 Overview·Rules·Leaderboard를 확인)
 - https://github.com/rizkyfd2/kaggle-employee-attrition — CV/LB 점수, 상호작용 피처, LB 현황
 - https://github.com/hacenegh/Predicting-Employee-Attrition — 데이터 크기, 타깃 분포, 피처 타입, 얕은 트리 앙상블
 - https://github.com/masahiro053/Predicting-Employee-Attrition — 대회 기간, 값별 TE, GLM-start boosting, 원본 데이터 분석
