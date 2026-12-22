@@ -1,4 +1,4 @@
-# 05_realmlp.ipynb를 PC에서 실행할 때만 쓴다 (Python 3.11, NVIDIA GPU). Colab에서는 노트북이 알아서 설치한다.
+# For running the GPU notebooks (05, 06, 08, 09, 10) on a PC. Python 3.11, NVIDIA GPU. On Colab the notebooks install what they need.
 --extra-index-url https://download.pytorch.org/whl/cu132
 torch==2.16.0+cu132
 pytabkit==1.8.0
